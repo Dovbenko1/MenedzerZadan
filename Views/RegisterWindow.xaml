@@ -1,0 +1,35 @@
+<Window x:Class="MenedzerZadan.Views.RegisterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Rejestracja"
+        Width="380"
+        FontSize="14"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        FocusManager.FocusedElement="{Binding ElementName=LoginTextBox}">
+
+    <StackPanel Margin="28,24">
+
+        <TextBlock Text="Nowe konto" FontSize="20" FontWeight="SemiBold" />
+        <TextBlock Foreground="Gray" TextWrapping="Wrap" Margin="0,4,0,6"
+                   Text="Login: 3–20 znaków (litery, cyfry, _). Hasło: co najmniej 6 znaków." />
+
+        <TextBlock Text="Login:" Style="{StaticResource FieldLabel}" />
+        <TextBox x:Name="LoginTextBox" MaxLength="20" />
+
+        <TextBlock Text="Hasło:" Style="{StaticResource FieldLabel}" />
+        <PasswordBox x:Name="PasswordInput" MaxLength="100" />
+
+        <TextBlock Text="Powtórz hasło:" Style="{StaticResource FieldLabel}" />
+        <PasswordBox x:Name="ConfirmPasswordInput" MaxLength="100" />
+
+        <TextBlock x:Name="ErrorTextBlock" Style="{StaticResource ErrorText}" />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+            <Button Content="Zarejestruj" IsDefault="True" Click="RegisterButton_Click" />
+            <Button Content="Anuluj" IsCancel="True" Margin="8,0,0,0" />
+        </StackPanel>
+    </StackPanel>
+</Window>

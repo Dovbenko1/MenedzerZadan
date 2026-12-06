@@ -1,0 +1,42 @@
+<Window x:Class="MenedzerZadan.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Logowanie – Menedżer zadań"
+        Width="380"
+        FontSize="14"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        FocusManager.FocusedElement="{Binding ElementName=LoginTextBox}">
+
+    <StackPanel Margin="28,24">
+
+        <TextBlock Text="Menedżer zadań"
+                   FontSize="24" FontWeight="SemiBold"
+                   HorizontalAlignment="Center" />
+        <TextBlock Text="Zaloguj się, aby zobaczyć swoje zadania"
+                   Foreground="Gray"
+                   HorizontalAlignment="Center"
+                   Margin="0,4,0,10" />
+
+        <TextBlock Text="Login:" Style="{StaticResource FieldLabel}" />
+        <TextBox x:Name="LoginTextBox" MaxLength="20" />
+
+        <TextBlock Text="Hasło:" Style="{StaticResource FieldLabel}" />
+        <PasswordBox x:Name="PasswordInput" MaxLength="100" />
+
+        <TextBlock x:Name="MessageTextBlock" Style="{StaticResource ErrorText}" />
+
+        <Button Content="Zaloguj się"
+                IsDefault="True"
+                Margin="0,18,0,0"
+                Click="LoginButton_Click" />
+
+        <Button Content="Nie masz konta? Zarejestruj się"
+                Margin="0,8,0,0"
+                Background="Transparent"
+                BorderThickness="0"
+                Foreground="RoyalBlue"
+                Click="RegisterButton_Click" />
+    </StackPanel>
+</Window>

@@ -1,0 +1,118 @@
+<Window x:Class="MenedzerZadan.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Menedżer zadań"
+        Width="1080" Height="640"
+        MinWidth="760" MinHeight="460"
+        FontSize="14"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,12">
+            <Button DockPanel.Dock="Right" Content="Wyloguj" VerticalAlignment="Center" Click="LogoutButton_Click" />
+            <StackPanel>
+                <TextBlock x:Name="WelcomeTextBlock" Text="Witaj!" FontSize="22" FontWeight="SemiBold" />
+                <TextBlock x:Name="TodayTextBlock" Foreground="Gray" />
+            </StackPanel>
+        </DockPanel>
+
+        <DockPanel Grid.Row="1" Margin="0,0,0,10">
+            <TextBlock Text="Pokaż:" VerticalAlignment="Center" Margin="0,0,6,0" />
+            <ComboBox x:Name="FilterComboBox" Width="150" SelectionChanged="FilterComboBox_SelectionChanged">
+                <ComboBoxItem Content="Wszystkie" />
+                <ComboBoxItem Content="Do zrobienia" />
+                <ComboBoxItem Content="Zaległe" />
+                <ComboBoxItem Content="Wykonane" />
+            </ComboBox>
+
+            <TextBlock Text="Szukaj:" VerticalAlignment="Center" Margin="18,0,6,0" />
+            <TextBox x:Name="SearchTextBox" TextChanged="SearchTextBox_TextChanged"
+                     ToolTip="Wpisz fragment tytułu zadania" />
+        </DockPanel>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="230" />
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="0">
+                <DataGrid x:Name="TasksDataGrid"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          SelectionMode="Single"
+                          CanUserAddRows="False"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="Horizontal"
+                          HorizontalGridLinesBrush="#E5E5E5"
+                          RowHeight="30"
+                          Background="White"
+                          SelectionChanged="TasksDataGrid_SelectionChanged">
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Tytuł" Binding="{Binding Title, Mode=OneWay}" Width="*" MinWidth="200" />
+                        <DataGridTextColumn Header="Priorytet" Binding="{Binding PriorityText, Mode=OneWay}" Width="80" />
+                        <DataGridTextColumn Header="Termin" Binding="{Binding DueDate, Mode=OneWay, StringFormat=dd.MM.yyyy}" Width="95" />
+                        <DataGridTextColumn Header="Pozostało" Binding="{Binding DaysLeftText, Mode=OneWay}" Width="140" />
+                        <DataGridTextColumn Header="Czas (h)" Binding="{Binding EstimatedHoursText, Mode=OneWay}" Width="65" />
+                        <DataGridTextColumn Header="Status" Binding="{Binding StatusText, Mode=OneWay}" Width="100" />
+                    </DataGrid.Columns>
+
+                    <DataGrid.RowStyle>
+                        <Style TargetType="DataGridRow">
+                            <EventSetter Event="MouseDoubleClick" Handler="TaskRow_MouseDoubleClick" />
+                            <Setter Property="VerticalContentAlignment" Value="Center" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsOverdue}" Value="True">
+                                    <Setter Property="Background" Value="#FDE8E8" />
+                                    <Setter Property="Foreground" Value="#B00020" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsDone}" Value="True">
+                                    <Setter Property="Foreground" Value="Gray" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.RowStyle>
+                </DataGrid>
+
+                <TextBlock x:Name="EmptyListTextBlock"
+                           Text="Brak zadań do wyświetlenia.&#x0a;Kliknij „Dodaj zadanie”, aby utworzyć pierwsze."
+                           TextAlignment="Center"
+                           Foreground="Gray"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           IsHitTestVisible="False" />
+            </Grid>
+
+            <StackPanel Grid.Column="1" Margin="16,0,0,0">
+
+                <Button Content="Dodaj zadanie" Click="AddButton_Click" />
+                <Button x:Name="EditButton" Content="Edytuj" Margin="0,8,0,0" Click="EditButton_Click" />
+                <Button x:Name="ToggleDoneButton" Content="Oznacz jako wykonane" Margin="0,8,0,0" Click="ToggleDoneButton_Click" />
+                <Button x:Name="DeleteButton" Content="Usuń" Margin="0,8,0,0" Click="DeleteButton_Click" />
+                <Button Content="Eksportuj do pliku TXT" Margin="0,8,0,0" Click="ExportButton_Click" />
+
+                <Border Margin="0,20,0,0" Padding="12" Background="#F4F6FA" CornerRadius="6">
+                    <StackPanel>
+                        <TextBlock Text="Statystyki" FontWeight="SemiBold" Margin="0,0,0,8" />
+                        <TextBlock x:Name="TotalTextBlock" />
+                        <TextBlock x:Name="DoneTextBlock" />
+                        <TextBlock x:Name="TodoTextBlock" />
+                        <TextBlock x:Name="OverdueTextBlock" />
+                        <TextBlock x:Name="HoursTextBlock" Margin="0,0,0,10" />
+
+                        <TextBlock x:Name="ProgressTextBlock" />
+                        <ProgressBar x:Name="DoneProgressBar" Height="14" Margin="0,4,0,0"
+                                     Minimum="0" Maximum="100" Foreground="SeaGreen" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
